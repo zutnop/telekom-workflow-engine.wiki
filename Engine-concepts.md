@@ -152,8 +152,8 @@ The "cluster self recovery" is meant to repair inconsistent database state that 
 2. After being taken from the work unit queue -> (true, 'the consuming node's name)
 3. After the work unit is successfully ran-> (false, null).
 
-Scenario 1: A node takes a work unit from the queue and updates the associated workflow instance node_name field. Maybe it also updates the workflow instance's or work item's status field. Afterwards the node is found dead/failed.  
-Scenario 2: The master node locks a workflow instance but fails before it can add the workflow instance to the work unit queue.
+**Scenario 1**: A node takes a work unit from the queue and updates the associated workflow instance node_name field. Maybe it also updates the workflow instance's or work item's status field. Afterwards the node is found dead/failed.  
+**Scenario 2**: The master node locks a workflow instance but fails before it can add the workflow instance to the work unit queue.
 
 ##### Resolution for scenario 1:
 1. If the node updated the workflow instance's or the work item's status field, then this field is left in the temporary execution status and needs to be recovered. For workflow instances: STARTING->NEW or ABORTING->ABORT. For work items: EXECUTING->(is task ? NEW : ERROR) or COMPLETING->EXECUTED.
@@ -180,47 +180,47 @@ The workflow engine has two sets of database tables. A main table set and an arc
 * **workflowengine.cluster.multicast.group** (default: HC multicast group default "224.2.2.3")
 * **workflowengine.cluster.multicast.port** (default: HC multicast port default 54327)
 * **workflowengine.cluster.multicast.ttl** (default: 0, which means multicasts are restricted to the same host)  
-  These parameters are used for Hazelcasts cluster member auto-detection. Their default values are only suitable for a one node cluster in a development environment and are not suitable for production purposes. An explanation on the concept of multicasts can be found at http://www.tldp.org/HOWTO/Multicast-HOWTO-2.html and a set of group and port restrictions for EMT can be found at http://itwiki.teliasonera.net/display/arenduswiki/Multicasting.
-workflowengine.node.name (default: the machine's hostname)
-This parameter is used as name when indicating which cluster node is currently executing a workflow instance as described in the SQL statements above.
-workflowengine.heartbeat.intervalSeconds
-Must be a value less than workflowengine.heartbeat.maximumPauseSeconds.
-Used as interval in seconds to run health check.
-Update node's heart beat field to current date (see database table and field node.heartbeat)
-If master: 
-Refresh locks expire time (sets the lock expire time to current time + workflowengine.heartbeat.maximumPauseSeconds)
-Find other nodes that are did not have a heartbeat for longer than workflowengine.heartbeat.maximumPauseSeconds and mark their status as failed
-If slave: 
-Test whether lock has expired and attempt to acquire it
-  If master: Run recovery
-workflowengine.heartbeat.maximumPauseSeconds (default: 600)
-Must be a value greather than workflowengine.heartbeat.intervalSeconds.
-Used as interval in seconds 
-to declare a node as FAILED if it is in ENALBED state but did not have a heartbeat in the given interval
-that the master lock is valid (afterwards it expires)
-workflowengine.maximumNodeAssignementTimeSeconds
-The maximum time a consumer is granted to update a workflow instance's node_name field after taking a work unit from the queue.
-workflowengine.producer.intervalSeconds (default: 10)
-The interval in seconds after which the poller attempts to find new work units.
-workflowengine.consumer.threads (default: 8)
-workflowengine.pluginApplicationContextFile
-The Spring application context file for plugins. The context is started when the engine starts and closed when it shuts down. It is used to 
-resolve beans by name during call and callAsync executions,
-find listeners to engine events,
-find workflow definitions.
-workflowengine.developmentMode
-Determines whether the engine runs ins development or production mode. It is used to determine whether workflow definitions are re-loaded before every usage. (This feature is reasonable only in conjunction with JRebel but JRebel should be available to all developers).
-workflowengine.environment (default: DEV)
-Environment name, will be displayed (when not empty) in web console after application name
-workflowengine.exception.mail.notification.enabled (default: false)
-Is workflow exception notification service enabled (true/false). When enabled, then in case of exception in most critical engine components an email is sent. Email is sent at most once per cluster node in every workflowengine.exception.mail.notification.interval.minutes minutes.
-workflowengine.exception.mail.notification.intervalMinutes (default: 15)
-Interval in minutes to specify the minimum time between cluster node 2 exception notification emails
-workflowengine.exception.mailer.host
-workflowengine.exception.mail.from
-workflowengine.exception.mail.recipients
-environment.level
-Used in exception mail subject to indicate from which environment mail is sent
+  These parameters are used for Hazelcasts cluster member auto-detection. Their default values are only suitable for a one node cluster in a development environment and are not suitable for production purposes. An explanation on the concept of multicasts can be found at http://www.tldp.org/HOWTO/Multicast-HOWTO-2.html.
+* **workflowengine.node.name** (default: the machine's hostname)  
+  This parameter is used as name when indicating which cluster node is currently executing a workflow instance as described in the SQL statements above.
+* **workflowengine.heartbeat.intervalSeconds**  
+  Must be a value less than workflowengine.heartbeat.maximumPauseSeconds.  
+  Used as interval in seconds to run health check.
+  * Update node's heart beat field to current date (see database table and field node.heartbeat)
+  * If master: 
+    * Refresh locks expire time (sets the lock expire time to current time + workflowengine.heartbeat.maximumPauseSeconds)
+    * Find other nodes that are did not have a heartbeat for longer than workflowengine.heartbeat.maximumPauseSeconds and mark their status as failed
+  * If slave: 
+    * Test whether lock has expired and attempt to acquire it
+  * If master: Run recovery
+* **workflowengine.heartbeat.maximumPauseSeconds** (default: 600)  
+  Must be a value greather than workflowengine.heartbeat.intervalSeconds.  
+  Used as interval in seconds:
+  * to declare a node as FAILED if it is in ENALBED state but did not have a heartbeat in the given interval
+  * that the master lock is valid (afterwards it expires)
+* **workflowengine.maximumNodeAssignementTimeSeconds**  
+  The maximum time a consumer is granted to update a workflow instance's node_name field after taking a work unit from the queue.
+* **workflowengine.producer.intervalSeconds** (default: 10)  
+  The interval in seconds after which the poller attempts to find new work units.
+* **workflowengine.consumer.threads** (default: 8)
+* **workflowengine.pluginApplicationContextFile**  
+  The Spring application context file for plugins. The context is started when the engine starts and closed when it shuts down. It is used to:
+  * resolve beans by name during call and callAsync executions,
+  * find listeners to engine events,
+  * find workflow definitions.
+* **workflowengine.developmentMode**  
+  Determines whether the engine runs ins development or production mode. It is used to determine whether workflow definitions are re-loaded before every usage. (This feature is reasonable only in conjunction with JRebel).
+* **workflowengine.environment** (default: DEV)  
+  Environment name, will be displayed (when not empty) in web console after application name
+* **workflowengine.exception.mail.notification.enabled** (default: false)  
+  Is workflow exception notification service enabled (true/false). When enabled, then in case of exception in most critical engine components an email is sent. Email is sent at most once per cluster node in every workflowengine.exception.mail.notification.interval.minutes minutes.
+* **workflowengine.exception.mail.notification.intervalMinutes** (default: 15)  
+  Interval in minutes to specify the minimum time between cluster node 2 exception notification emails
+* **workflowengine.exception.mailer.host**
+* **workflowengine.exception.mail.from**
+* **workflowengine.exception.mail.recipients**
+* **environment.level**  
+  Used in exception mail subject to indicate from which environment mail is sent
 
 # Supported Workflow Patterns
 The authors of WorkflowPatterns.com describe a detailed list of common workflow patterns. This section lists those workflow patterns which are supported by the telekom workflow engine.
