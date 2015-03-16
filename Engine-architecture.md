@@ -31,7 +31,7 @@ The resulting WAR archive can then be deployed into an Apache Tomcat 8.0.x web s
 ### Workflow instance statuses
 The green statuses are intermediate statuses and are only persisted to the database as long as it takes to start or abort the workflow (This statement might not hold if there is a failure, e.g. machine crash or database connectivity issue.) The blue states are the states the poller is looking for.
 
-TODO
+![](images/workflow_instance_statuses.png)
 
 | Status | Description |
 | --- | --- |
@@ -48,7 +48,7 @@ TODO
 ### Work item statuses
 The green statuses are intermediate statuses and are only persisted to the database as long as it takes to start or abort the workflow (This statement might not hold if there is a failure, e.g. machine crash or database connectivity issue.) The blue states are the states the poller is looking for.
 
-TODO
+![](images/work_item_statuses.png)
 
 | Status | Description |
 | --- | --- |
@@ -61,7 +61,7 @@ TODO
 | *_ERROR | An error occurred while running the 'the 'executing sequence' of a task item or the 'completing sequence' of any work item. Different error statuses are needed here to determine to which status to recover when the the error cause has been removed. |
 
 ### Node statuses
-TODO
+![](images/node_statuses.png)
 
 | Status | Description |
 | --- | --- |
@@ -72,4 +72,4 @@ TODO
 | FAILED | Failure state. A node determines that this node does not have a heartbeat in the frequency although its supposed to be working (ENABLED state). Or the node itself polls its status and finds that it should be ENABLED (and not ENABLE). In that case, the last shutdown was unclean. |
 
 # Enterprise Architect file
-The EAP file with the diagrams can be found from here: TODO
+The EAP file with the diagrams can be found from here: [telekom_workflow_engine_architecture.eap](eap/telekom_workflow_engine_architecture.eap)
