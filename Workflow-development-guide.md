@@ -50,7 +50,7 @@ The workflow engine converts your definition into internal graph format and stor
 
 # Project setup
 1. Add the following compile time dependency to your project's pom.xml.  
-   NB! workflow-api artifact can be the only engine compile time dependency.
+   **NB!** workflow-api artifact can be the only engine compile time dependency.
 
    ```xml
    <dependency>
@@ -61,10 +61,23 @@ The workflow engine converts your definition into internal graph format and stor
    ```
    An example pom.xml (with runtime dependencies) can be seen from telekom-workflow-example. 
 2. Add the following into application context to include engine functionality:
+  1. If you want to use the default jdbc and jta configurations (datasource and transactionManager) then you should import the one-size-fits-all xml file:
 
-   ```xml
-   <import resource="classpath:workflow-engine-application-context.xml" />
-   ```
+     ```xml
+     <import resource="classpath:workflow-engine-application-context.xml" />
+     ```
+  2. But if you need to specify your own datasource and transaction manager, then you should break this one-size-fits-all import down into more details imports:
+
+     ```xml
+     <import resource="classpath:workflow-engine-components.xml" />
+     <!-- START: overriding jta and jdbc configuration files with in-house connection and transaction manager -->
+     <import resource="classpath:override-workflow-engine-jta.xml" />
+     <import resource="classpath:override-workflow-engine-jdbc.xml" />
+     <!-- END: overriding jta and jdbc configuration files with in-house connection and transaction manager -->
+     <import resource="classpath:workflow-engine-jmx.xml" />
+     <import resource="classpath:workflow-engine-aop.xml" />
+     <import resource="classpath:workflow-console-security-context.xml" />
+     ```
 3. Add a Spring bean, providing custom authentication for web console, named "webConsoleAuthenticationProvider" into application context:
 
    ```java
@@ -141,8 +154,8 @@ The workflow engine converts your definition into internal graph format and stor
      </servlet-mapping>
    </web-app>
    ```
-6. Add your Engine plugin Spring context file (file name specified via workflowengine.pluginApplicationContextFile property).  
-   NB! All implementations using engine API classes should live in this context. This is a requirement for clean engine shutdown.
+6. Define your Engine plugin Spring context file (file name specified via workflowengine.pluginApplicationContextFile property).  
+   **NB!** All implementations using engine API classes should live in this context. This is a requirement for clean engine shutdown.
 
 # Plugins, events and listeners
 As already stated, the empty workflow engine doesn't do much on its own. To get value out of the workflow engine, you need to build an implementation project, which:
