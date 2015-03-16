@@ -19,7 +19,7 @@ The main technologies behind the telekom-workflow-engine are:
 ![](images/engine_components.png)
 
 # Database model
-[[images/engine_schema.png]]
+![](images/engine_schema.png)
 
 # Deployment view
 ### Minimal deployment
