@@ -63,4 +63,4 @@ On this page you can create either a single workflow instance via the simple for
 ![](images/twe_create_many.png)
 
 # Customization
-You can customize the web console header logo and the favicon by overriding those files in your implementing application: place your logo.png (195x30) and/or favicon.ico file(s) into your projects /src/main/webapp/images/ folder.
+You can customize the web console header logo and the favicon by overriding those files in your implementing application: place your logo.png (195x30) and/or favicon.ico files into your projects' /src/main/webapp/images/ folder.
