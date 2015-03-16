@@ -16,10 +16,10 @@ The main technologies behind the telekom-workflow-engine are:
 * Apache Tomcat 8.0.x web server
 
 # Component view
-TODO
+![](images/engine_components.png)
 
 # Database model
-TODO
+[[images/engine_schema.png]]
 
 # Deployment view
 ### Minimal deployment
