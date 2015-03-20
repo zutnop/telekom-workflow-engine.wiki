@@ -1,5 +1,5 @@
 # Introduction
-This guide describes how to setup and develop the new Telekom workflow engine.
+This guide describes how to setup and develop the telekom-workflow-engine.
 
 # Project setup
 ### Software and tools
