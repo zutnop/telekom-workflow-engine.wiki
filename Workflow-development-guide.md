@@ -49,18 +49,24 @@ public class HelloWorldWorkflow implements WorkflowDefinition{
 The workflow engine converts your definition into internal graph format and stores the result in the internal repository. The engine then provides you with different interfaces (web console, REST services, engine facade) to start a new workflow instance and to interact with existing instances.
 
 # Project setup
-1. Add the following compile time dependency to your project's pom.xml.  
-   **NB!** workflow-api artifact can be the only engine compile time dependency.
+1. Add the following dependencies to your project's pom.xml.  
+   **NB!** workflow-api artifact should be the only engine compile time dependency.
 
    ```xml
    <dependency>
      <groupId>ee.telekom.workflow</groupId>
      <artifactId>workflow-api</artifactId>
-     <version>{engine.version}</version>
+     <version>1.0.0</version>
      <scope>compile</scope>
    </dependency>
+   <dependency>
+     <groupId>ee.telekom.workflow</groupId>
+     <artifactId>workflow-web</artifactId>
+     <version>1.0.0</version>
+     <scope>runtime</scope>
+   </dependency>
    ```
-   An example pom.xml (with runtime dependencies) can be seen from telekom-workflow-example. 
+   An example pom.xml can be seen in telekom-workflow-example module.
 2. Add the following into application context to include engine functionality:
   1. If you want to use the default jdbc and jta configurations (datasource and transactionManager) then you should import the one-size-fits-all xml file:
 
