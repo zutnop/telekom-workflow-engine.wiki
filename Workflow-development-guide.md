@@ -57,6 +57,7 @@ The workflow engine converts your definition into internal graph format and stor
      <groupId>ee.telekom.workflow</groupId>
      <artifactId>workflow-api</artifactId>
      <version>{engine.version}</version>
+     <scope>compile</scope>
    </dependency>
    ```
    An example pom.xml (with runtime dependencies) can be seen from telekom-workflow-example. 
