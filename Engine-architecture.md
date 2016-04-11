@@ -4,15 +4,16 @@ This document describes the Telekom workflow engine architecture via different v
 # Technologies view
 The main technologies behind the telekom-workflow-engine are:
 * Java 7
-  * Spring Framework 3.1.1
-  * Spring Web MVC 3.1.1
-  * Hazelcast 3.0
+  * Spring Framework 4.2.5
+  * Spring Web MVC 4.2.5
+  * Spring Security 4.0.4
+  * Hazelcast 3.6
   * Expression Language 3.0
   * Apache Commons
   * Slf4j, Logback
   * JUnit, Mockito, Spring test
 * Maven, Git
-* PostgreSQL 9.2 (managed with Liquibase scripts, easy to support other DB engines)
+* PostgreSQL 9.4 (managed with Liquibase scripts, easy to support other DB engines)
 * Apache Tomcat 8.0.x web server
 
 # Component view
