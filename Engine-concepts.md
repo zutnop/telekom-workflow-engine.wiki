@@ -175,7 +175,7 @@ The workflow engine has two sets of database tables. A main table set and an arc
 
 ### Configuration parameters
 
-* **workflowengine.cluster.name**  
+* **workflowengine.cluster.hazelcast.name**  
   This parameter sets the Hazelcast instance name, so that the same instance can be accessed by Hazelcast.getHazelcastInstanceByName(...). If you start your own Hazelcast instance with this name before TWE starts up, then your instance will be automatically used by the work queue.
 * **workflowengine.cluster.name**  
   This parameter is used as the Hazelcast cluster group name. It is also used to group workflow instances into groups. This leverages several clusters to run against one database (e.g. a cluster for every developer and a test instance and a prelive instance).
