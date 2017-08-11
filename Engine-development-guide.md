@@ -20,6 +20,6 @@ The engine contains an example "implementation application" with the name teleko
   2. create a new database "workflowengine" (owner: engine)
   3. create a new schema in the created database, named "engine"
 3. build telekom-workflow-example (mvn clean install)
-4. run in telekom-workflow-example: ant setup
+4. run in telekom-workflow-example: ant setup (requires Ant and maven-ant-tasks.jar in the Ant lib folder)
 5. run in telekom-workflow-example: ant start
 6. open in browser: http://localhost:9999/console
