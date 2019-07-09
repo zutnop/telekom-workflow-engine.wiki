@@ -84,7 +84,7 @@ This section illustrates how the engine starts a workflow instance by simplified
   6. Update the workflow instance’s status to EXECUTED if the workflow has been fully executed or EXECUTING if a wait state has been reached.
 
      ```sql
-UPDATE workflow_instances SET status = ? WHERE ref_num = ?
+     UPDATE workflow_instances SET status = ? WHERE ref_num = ?
      ```
   7. Unlock the workflow instance and remove association with current node.
 
