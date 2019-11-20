@@ -3,10 +3,10 @@ This document describes the Telekom workflow engine architecture via different v
 
 # Technologies view
 The main technologies behind the telekom-workflow-engine are:
-* Java 7
-  * Spring Framework 4.2.5
-  * Spring Web MVC 4.2.5
-  * Spring Security 4.0.4
+* Java 8
+  * Spring Framework 5.2.1
+  * Spring Web MVC 5.2.1
+  * Spring Security 5.2.1
   * Hazelcast 3.6
   * Expression Language 3.0
   * Apache Commons
