@@ -7,7 +7,7 @@ The main technologies behind the telekom-workflow-engine are:
   * Spring Framework 5.2.1
   * Spring Web MVC 5.2.1
   * Spring Security 5.2.1
-  * Hazelcast 3.6
+  * Hazelcast 3.12
   * Expression Language 3.0
   * Apache Commons
   * Slf4j, Logback
