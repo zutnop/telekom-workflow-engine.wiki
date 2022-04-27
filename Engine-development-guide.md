@@ -3,7 +3,7 @@ This guide describes how to setup and develop the telekom-workflow-engine.
 
 # Project setup
 ### Software and tools
-Java JDK 7+, GIT, Maven, IDE (Eclipse, IDEA), PostgreSQL 9.4+, Tomcat 8.0.x
+Java JDK 17+, GIT, Maven, IDE (Eclipse, IDEA), PostgreSQL 14.x, Tomcat 9.0.x
 
 1. Setup IDE
 2. Checkout telekom-workflow-engine GIT repository

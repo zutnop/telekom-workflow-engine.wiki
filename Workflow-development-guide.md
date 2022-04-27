@@ -115,7 +115,7 @@ The workflow engine converts your definition into internal graph format and stor
    <dependency>
      <groupId>commons-configuration</groupId>
      <artifactId>commons-configuration</artifactId>
-     <version>1.9</version>
+     <version>1.10</version>
    </dependency>
    ```
 5. At minimum, application web.xml should contain the following:

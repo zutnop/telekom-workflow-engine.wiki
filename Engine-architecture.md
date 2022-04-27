@@ -3,18 +3,18 @@ This document describes the Telekom workflow engine architecture via different v
 
 # Technologies view
 The main technologies behind the telekom-workflow-engine are:
-* Java 8
-  * Spring Framework 5.2.1
-  * Spring Web MVC 5.2.1
-  * Spring Security 5.2.1
-  * Hazelcast 3.12
+* Java 17
+  * Spring Framework 5.3.x
+  * Spring Web MVC 5.3.x
+  * Spring Security 5.6.x
+  * Hazelcast 3.12.x
   * Expression Language 3.0
   * Apache Commons
   * Slf4j, Logback
   * JUnit, Mockito, Spring test
 * Maven, Git
-* PostgreSQL 9.4 (managed with Liquibase scripts, easy to support other DB engines)
-* Apache Tomcat 8.0.x web server
+* PostgreSQL 14.x (managed with Liquibase scripts, easy to support other DB engines)
+* Apache Tomcat 9.0.x web server
 
 # Component view
 ![](images/engine_components.png)
@@ -26,7 +26,7 @@ The main technologies behind the telekom-workflow-engine are:
 ### Minimal deployment
 The workflow engine itself is an empty framework and only has value together with workflow definitions and plugins to outer world (business logic services, event listeners, etc.). Because of that, the engine itself can not be deployed and started separatelly. Instead the engine builds to JAR artifacts and must be deployed inside "an implementing application" WAR file. A minimal "implementing application" (such as the telekom-workflow-example example module) would need to define one WorkflowDefinition and a web.xml and must build a WAR file which includes the telekom workflow engine JAR artifacts.
 
-The resulting WAR archive can then be deployed into an Apache Tomcat 8.0.x web server (just a standalone server is fine for a minimal deployment). The workflow engine also requires a PostgreSQL database connection where it can persist its state. That's it, now when the Tomcat is started, the engine spools up and waits for your command to create a workflow instance based on the deployed WorfklowDefinition.
+The resulting WAR archive can then be deployed into an Apache Tomcat web server (just a standalone server is fine for a minimal deployment). The workflow engine also requires a PostgreSQL database connection where it can persist its state. That's it, now when the Tomcat is started, the engine spools up and waits for your command to create a workflow instance based on the deployed WorfklowDefinition.
 
 # State diagrams
 ### Workflow instance statuses
